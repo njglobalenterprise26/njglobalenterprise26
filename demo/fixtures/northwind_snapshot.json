@@ -1,0 +1,526 @@
+{
+  "_about": "Trimmed responses from the Faultscope MCP server for the Northwind demo tenant, retrieved 2026-12-13T02:35Z. Northwind is a demo tenant and some of its inputs are seeded or simulated. Only the fields the triage agent reads are kept; incident dates are kept to the day.",
+  "retrieved_at": "2026-12-13T02:35:20Z",
+  "tools": {
+    "list_zones": {
+      "computed_at": "2026-12-13T00:40:50+00:00",
+      "data": [
+        {
+          "id": "atlas",
+          "label": "Checkout Web",
+          "tps": 20.49,
+          "tps_ci_lower": 19.61,
+          "tps_ci_upper": 21.37,
+          "top_driver": "force_ownership",
+          "exposure_usd": 69600,
+          "exposure_lower_usd": 19488,
+          "exposure_upper_usd": 243600,
+          "rupture_tps": 70,
+          "computed_at": "2026-12-13T00:40:50+00:00",
+          "inputs": {
+            "state": "partial",
+            "reason": "some_sources_stopped",
+            "sources": [
+              {
+                "source_id": "signal_formula",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "simulated_value_seed",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "github",
+                "status": "dead",
+                "delivering": false
+              },
+              {
+                "source_id": "securityscorecard",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "aqua",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "snyk",
+                "status": "dead",
+                "delivering": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "cloud",
+          "label": "Mobile Apps",
+          "tps": 12.34,
+          "tps_ci_lower": 12.08,
+          "tps_ci_upper": 12.6,
+          "top_driver": "force_load",
+          "exposure_usd": 81600,
+          "exposure_lower_usd": 22848,
+          "exposure_upper_usd": 285600,
+          "rupture_tps": 70,
+          "computed_at": "2026-12-13T00:40:50+00:00",
+          "inputs": {
+            "state": "partial",
+            "reason": "some_sources_stopped",
+            "sources": [
+              {
+                "source_id": "signal_formula",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "simulated_value_seed",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "github",
+                "status": "dead",
+                "delivering": false
+              },
+              {
+                "source_id": "securityscorecard",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "aqua",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "snyk",
+                "status": "dead",
+                "delivering": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "compliance",
+          "label": "Data Platform",
+          "tps": 4.2,
+          "tps_ci_lower": 4.07,
+          "tps_ci_upper": 4.33,
+          "top_driver": "force_access",
+          "exposure_usd": 60000,
+          "exposure_lower_usd": 16800,
+          "exposure_upper_usd": 210000,
+          "rupture_tps": 70,
+          "computed_at": "2026-12-13T00:40:50+00:00",
+          "inputs": {
+            "state": "partial",
+            "reason": "some_sources_stopped",
+            "sources": [
+              {
+                "source_id": "signal_formula",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "simulated_value_seed",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "github",
+                "status": "dead",
+                "delivering": false
+              },
+              {
+                "source_id": "securityscorecard",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "aqua",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "snyk",
+                "status": "dead",
+                "delivering": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "identity",
+          "label": "Identity",
+          "tps": 7.53,
+          "tps_ci_lower": 7.4,
+          "tps_ci_upper": 7.66,
+          "top_driver": "force_load",
+          "exposure_usd": 96000,
+          "exposure_lower_usd": 26880,
+          "exposure_upper_usd": 336000,
+          "rupture_tps": 70,
+          "computed_at": "2026-12-13T00:40:50+00:00",
+          "inputs": {
+            "state": "partial",
+            "reason": "some_sources_stopped",
+            "sources": [
+              {
+                "source_id": "signal_formula",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "simulated_value_seed",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "github",
+                "status": "dead",
+                "delivering": false
+              },
+              {
+                "source_id": "securityscorecard",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "aqua",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "snyk",
+                "status": "dead",
+                "delivering": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "payments",
+          "label": "Payments API",
+          "tps": 11.97,
+          "tps_ci_lower": 11.48,
+          "tps_ci_upper": 12.46,
+          "top_driver": "force_ownership",
+          "exposure_usd": 114000,
+          "exposure_lower_usd": 31920,
+          "exposure_upper_usd": 399000,
+          "rupture_tps": 70,
+          "computed_at": "2026-12-13T00:40:50+00:00",
+          "inputs": {
+            "state": "partial",
+            "reason": "some_sources_stopped",
+            "sources": [
+              {
+                "source_id": "signal_formula",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "simulated_value_seed",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "github",
+                "status": "dead",
+                "delivering": false
+              },
+              {
+                "source_id": "securityscorecard",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "aqua",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "snyk",
+                "status": "dead",
+                "delivering": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "vendor",
+          "label": "Internal Tools",
+          "tps": 0.95,
+          "tps_ci_lower": 0.89,
+          "tps_ci_upper": 1.01,
+          "top_driver": "force_review",
+          "exposure_usd": 45600,
+          "exposure_lower_usd": 12768,
+          "exposure_upper_usd": 159600,
+          "rupture_tps": 70,
+          "computed_at": "2026-12-13T00:40:50+00:00",
+          "inputs": {
+            "state": "partial",
+            "reason": "some_sources_stopped",
+            "sources": [
+              {
+                "source_id": "signal_formula",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "simulated_value_seed",
+                "status": "unknown",
+                "delivering": true
+              },
+              {
+                "source_id": "github",
+                "status": "dead",
+                "delivering": false
+              },
+              {
+                "source_id": "securityscorecard",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "aqua",
+                "status": "healthy",
+                "delivering": true
+              },
+              {
+                "source_id": "snyk",
+                "status": "dead",
+                "delivering": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "list_entities": {
+      "computed_at": "2026-12-13T00:40:21+00:00",
+      "data": [
+        {
+          "entity_id": "payments-api",
+          "type": "SERVICE",
+          "label": "payments-api",
+          "zone_id": "payments",
+          "owner": "Payments Platform"
+        },
+        {
+          "entity_id": "northwind/payments-api",
+          "type": "SERVICE",
+          "label": "payments-api",
+          "zone_id": "payments",
+          "owner": ""
+        },
+        {
+          "entity_id": "aqua::e823bfde-5695-47b7-9e2d-32324d57c6c5::payments-api",
+          "type": "SERVICE",
+          "label": "aqua · payments-api",
+          "zone_id": "payments",
+          "owner": "Payments Platform"
+        },
+        {
+          "entity_id": "service::e823bfde-5695-47b7-9e2d-32324d57c6c5::payments",
+          "type": "SERVICE",
+          "label": "Payments API service",
+          "zone_id": "payments",
+          "owner": ""
+        },
+        {
+          "entity_id": "identity",
+          "type": "SERVICE",
+          "label": "identity",
+          "zone_id": "identity",
+          "owner": "Identity & Access"
+        },
+        {
+          "entity_id": "northwind/identity",
+          "type": "SERVICE",
+          "label": "identity",
+          "zone_id": "identity",
+          "owner": ""
+        },
+        {
+          "entity_id": "service::e823bfde-5695-47b7-9e2d-32324d57c6c5::identity",
+          "type": "SERVICE",
+          "label": "Identity service",
+          "zone_id": "identity",
+          "owner": ""
+        },
+        {
+          "entity_id": "internal-tools",
+          "type": "SERVICE",
+          "label": "internal-tools",
+          "zone_id": "vendor",
+          "owner": "Developer Experience"
+        },
+        {
+          "entity_id": "northwind/internal-tools",
+          "type": "SERVICE",
+          "label": "internal-tools",
+          "zone_id": "vendor",
+          "owner": ""
+        },
+        {
+          "entity_id": "service::e823bfde-5695-47b7-9e2d-32324d57c6c5::vendor",
+          "type": "SERVICE",
+          "label": "Internal Tools service",
+          "zone_id": "vendor",
+          "owner": ""
+        }
+      ]
+    },
+    "list_incidents": {
+      "computed_at": "2026-12-13T00:40:21+00:00",
+      "data": [
+        {
+          "zone_id": "vendor",
+          "severity": "low",
+          "status": "resolved",
+          "detected_at": "2026-12-09T00:00:00+00:00",
+          "title": "Expired TLS certificate on an internal dashboard"
+        },
+        {
+          "zone_id": "payments",
+          "severity": "high",
+          "status": "resolved",
+          "detected_at": "2026-12-02T00:00:00+00:00",
+          "title": "Card authorisations failing after hotfix deploy"
+        },
+        {
+          "zone_id": "identity",
+          "severity": "medium",
+          "status": "resolved",
+          "detected_at": "2026-11-26T00:00:00+00:00",
+          "title": "SSO login latency spike"
+        },
+        {
+          "zone_id": "compliance",
+          "severity": "medium",
+          "status": "resolved",
+          "detected_at": "2026-11-24T00:00:00+00:00",
+          "title": "Nightly ETL job timed out"
+        },
+        {
+          "zone_id": "cloud",
+          "severity": "low",
+          "status": "resolved",
+          "detected_at": "2026-11-08T00:00:00+00:00",
+          "title": "Push notification delays during launch traffic"
+        },
+        {
+          "zone_id": "payments",
+          "severity": "medium",
+          "status": "resolved",
+          "detected_at": "2026-10-28T00:00:00+00:00",
+          "title": "Duplicate ledger entries from an unreviewed migration"
+        },
+        {
+          "zone_id": "payments",
+          "severity": "high",
+          "status": "resolved",
+          "detected_at": "2026-10-21T00:00:00+00:00",
+          "title": "Settlement batch retries exhausted overnight"
+        },
+        {
+          "zone_id": "atlas",
+          "severity": "high",
+          "status": "resolved",
+          "detected_at": "2026-10-20T00:00:00+00:00",
+          "title": "Order confirmation emails not sent"
+        },
+        {
+          "zone_id": "atlas",
+          "severity": "medium",
+          "status": "resolved",
+          "detected_at": "2026-10-14T00:00:00+00:00",
+          "title": "Payment form failing for saved cards after deploy"
+        },
+        {
+          "zone_id": "payments",
+          "severity": "critical",
+          "status": "resolved",
+          "detected_at": "2026-10-09T00:00:00+00:00",
+          "title": "Elevated 5xx on the tokenisation endpoint"
+        },
+        {
+          "zone_id": "atlas",
+          "severity": "high",
+          "status": "resolved",
+          "detected_at": "2026-09-27T00:00:00+00:00",
+          "title": "Checkout page timeouts during peak traffic"
+        },
+        {
+          "zone_id": "atlas",
+          "severity": "critical",
+          "status": "resolved",
+          "detected_at": "2026-09-07T00:00:00+00:00",
+          "title": "Release candidate broke the promo-code flow; rolled back"
+        },
+        {
+          "zone_id": "atlas",
+          "severity": "high",
+          "status": "resolved",
+          "detected_at": "2026-08-27T00:00:00+00:00",
+          "title": "Cart service crash loop after a config push"
+        },
+        {
+          "zone_id": "payments",
+          "severity": "high",
+          "status": "resolved",
+          "detected_at": "2026-08-05T00:00:00+00:00",
+          "title": "Card authorisations failing after hotfix deploy"
+        },
+        {
+          "zone_id": "vendor",
+          "severity": "medium",
+          "status": "resolved",
+          "detected_at": "2026-06-25T00:00:00+00:00",
+          "title": "Expired TLS certificate on an internal dashboard"
+        }
+      ]
+    },
+    "list_zone_owners": {
+      "computed_at": null,
+      "data": {
+        "owners": [],
+        "summary": {
+          "total_zones": 6,
+          "owned_zones": 0
+        }
+      }
+    },
+    "get_entity_blast": {
+      "payments-api": {
+        "computed_at": null,
+        "data": {
+          "entity_id": "payments-api",
+          "blast": [],
+          "blast_count": 0
+        }
+      },
+      "identity": {
+        "computed_at": null,
+        "data": {
+          "entity_id": "identity",
+          "blast": [],
+          "blast_count": 0
+        }
+      },
+      "internal-tools": {
+        "computed_at": null,
+        "data": {
+          "entity_id": "internal-tools",
+          "blast": [],
+          "blast_count": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ALR-1041",
+    "received_at": "2026-12-13T08:58:00Z",
+    "severity": "high",
+    "entity": "internal-tools",
+    "title": "Unusual token use by the service account of internal-tools"
+  },
+  {
+    "id": "ALR-1042",
+    "received_at": "2026-12-13T09:03:00Z",
+    "severity": "high",
+    "entity": "identity",
+    "title": "Burst of failed admin logins against the identity service"
+  },
+  {
+    "id": "ALR-1043",
+    "received_at": "2026-12-13T09:07:00Z",
+    "severity": "high",
+    "entity": "payments-api",
+    "title": "Unusual token use by the service account of payments-api"
+  }
+]
