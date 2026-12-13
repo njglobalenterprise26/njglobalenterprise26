@@ -11,6 +11,11 @@ python3 triage_agent.py
 
 No install is needed: it uses only Python's standard library (3.9+).
 
+`triage_agent.py` is rule-based: a fixed, published scoring rubric stands in
+for the agent. `llm_agent.py` is the real AI agent: a language model decides
+which Faultscope tools to call and ranks the queue itself. See
+[The AI agent](#the-ai-agent-llm_agentpy).
+
 ## What it shows
 
 Three alerts arrive with the **same severity (high)**. A severity-only agent
@@ -92,6 +97,63 @@ Keep the token in your environment or a secrets manager, never in this repo.
 **Other options.** `--alerts my_alerts.json` triages your own queue (same shape
 as `alerts.json`). `--json` prints the ranked queue as JSON for another tool.
 
+## The AI agent (`llm_agent.py`)
+
+One agent loop, a swappable model. The model gets the alert queue and five
+read-only Faultscope tools (`list_entities`, `list_zones`, `list_incidents`,
+`get_entity_blast`, `list_zone_owners`), decides what to look up, and returns a
+ranked queue with a reason and an owner for each alert. The output shows:
+
+1. the queue without Faultscope (severity, then arrival time);
+2. every tool call the model made;
+3. the model's triage;
+4. a cross-check against the rule-based baseline, which runs on the same data.
+
+**A local open model** (default: any OpenAI-compatible API, standard library
+only). With [Ollama](https://ollama.com) and a model that supports tool calling:
+
+```
+ollama pull qwen2.5:14b
+python3 llm_agent.py --model qwen2.5:14b
+```
+
+The same flag set covers vLLM, llama.cpp's server, LM Studio and hosted
+providers with an OpenAI-compatible API: pass `--base-url` (or
+`FAULTSCOPE_LLM_BASE_URL`) and, if the API needs a key, set
+`FAULTSCOPE_LLM_API_KEY` in your environment. Requests ask for temperature 0
+so runs repeat; an API that rejects that setting will say so in the error.
+
+**Claude**, through the official Anthropic SDK:
+
+```
+pip install -r requirements-claude.txt
+ant auth login        # or set ANTHROPIC_API_KEY
+python3 llm_agent.py --provider anthropic
+```
+
+It defaults to `claude-opus-5-5`; `--model` picks another. For the models
+that support it, server-side fallback is on: if the model declines a request
+on policy grounds, the API retries it on a fallback model and the output says so.
+
+**Guardrails, whichever model runs:**
+
+- Only the five read-only tools are offered; any other tool name is refused
+  and logged.
+- At most 12 tool calls per run (`--max-tool-calls`).
+- Tool results are passed to the model as data, and the system prompt tells
+  it not to follow instructions found in them.
+- The answer must be JSON in a fixed shape: every alert once, ranks 1 to n,
+  at most one escalation. If the model fails, can't be reached or answers in
+  the wrong shape, the script says why, shows the baseline instead and exits 1.
+
+`--live` and `--json` work as for `triage_agent.py`.
+
+**What has been tested:** both backends against local stub servers that play
+a scripted model (tool calls, then an answer; a refusal; a wrong-shaped
+answer; an unreachable server). Neither has yet been run against a real
+model, so the quality of a real model's ranking and reasons is still to be
+seen. Try it with the model you plan to demo before the meeting.
+
 ## Caveats to say out loud in a demo
 
 - **Northwind is a demo tenant.** Some of its inputs are seeded or simulated,
@@ -115,3 +177,7 @@ The tests cover the ranking, owner fallback, unknown entities, missing blast
 data and input caveats, and run the live MCP client against a local stub
 server in both JSON and event-stream modes. `NO_PROXY` keeps the stub's local
 traffic away from any HTTP proxy.
+
+`test_llm_agent.py` covers the AI agent: answer validation, the tool allowlist
+and budget, and both backends against stub servers. The Claude backend's tests
+are skipped unless the Anthropic SDK is installed.
