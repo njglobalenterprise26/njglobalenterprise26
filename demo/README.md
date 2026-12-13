@@ -34,6 +34,18 @@ pressure with its confidence interval, incident history, blast radius, owner,
 and the score's arithmetic. Every caveat Faultscope's data carries is printed
 too: stopped inputs, simulated inputs, a missing zone owner, unknown blast.
 
+## Recorded clip
+
+For a meeting with no laptop or network, play `media/triage-demo.mp4`
+(25 seconds). `media/triage-demo-ranked.png` is a still of the re-ranked
+queue for a slide or an email. Both show the real output of the snapshot run.
+
+![The re-ranked queue](media/triage-demo-ranked.png)
+
+To regenerate them after refreshing the snapshot (also writes a GIF, which is
+kept out of git for size): `python3 demo/media/record.py`. It needs Pillow,
+ffmpeg and the JetBrains Mono font.
+
 ## How it works
 
 The agent calls five read-only Faultscope MCP tools:
